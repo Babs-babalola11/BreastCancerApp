@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Breast Cancer Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Breast Cancer Prediction System</h2>
+    <form method="POST">
+        <input type="number" step="any" name="mean_radius" placeholder="Mean Radius" required>
+        <input type="number" step="any" name="mean_texture" placeholder="Mean Texture" required>
+        <input type="number" step="any" name="mean_perimeter" placeholder="Mean Perimeter" required>
+        <input type="number" step="any" name="mean_area" placeholder="Mean Area" required>
+        <input type="number" step="any" name="mean_smoothness" placeholder="Mean Smoothness" required>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <strong>Prediction:</strong> {{ prediction }}
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
